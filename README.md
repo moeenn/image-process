@@ -17,8 +17,8 @@ options:
                         Max dimensions for compressed images (format: width,heigth)
 
 example:
-  image-compress --input . --compress -dimensions 1024,768
-  image-compress -c
+  image-process --input . --compress -dimensions 1024,768
+  image-process -c
 ```
 
 
