@@ -1,56 +1,28 @@
 ## image-process
+
 A CLI utility to convert & compress images to uniform output.
 
 
 ### Usage
 
 ```
-usage: image-process [-h] [-i INPUT] [-c] [-d DIMENSIONS]
-Compress and convert image files
+Usage: image-process [OPTIONS]
 
-options:
-  -h, --help            show this help message and exit
-  -i INPUT, --input INPUT
-                        path to input directory
-  -c, --compress        Apply compression on input images
-  -d DIMENSIONS, --dimensions DIMENSIONS
-                        Max dimensions for compressed images (format: width,heigth)
-
-example:
-  image-process --input . --compress -dimensions 1024,768
-  image-process -c
+Options:
+  -b, --base-path <BASE_PATH>  [default: .]
+  -d, --disable-compress       
+  -s, --size <SIZE>            [default: 1920,1080]
+  -h, --help                   Print help
+  -V, --version                Print version
 ```
 
 
-### Setup
+### Usage
 
 ```bash
-# create a new virutual environment
-$ python -m venv .venv
+# compile binary.
+$ cargo build --release
 
-# activate the environment
-$ source .venv/bin/activate
-
-# install project dependencies
-$ pip install .
-
-# install optional dependencies
-$ pip install .[dev]
-```
-
-
-### Development commands
-
-```bash
-# run the project.
-$ make ru
-
-# format and lint code.
-$ make fmt lint
-
-# compile to stand-alone binary and install.
-$ make build install
-
-# perform temporary files cleanup
-$ invoke clean
+# run.
+$ ./target/release/image-process
 ```
