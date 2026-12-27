@@ -21,23 +21,19 @@ pub struct ImageSize {
 
 impl Args {
     pub fn parse_size(&self) -> Result<ImageSize, Error> {
-        let pieces: Vec<&str> = self.size.split(",").collect();
+        let pieces: Vec<&str> = self.size.split(',').collect();
         match pieces.as_slice() {
-            [width, height] => {
-                let width_p = match width.parse::<usize>() {
+            [width, height] => Ok(ImageSize {
+                width: match width.parse::<usize>() {
                     Ok(w) => w,
-                    Err(_) => return Err(Error::ImageSizeParseError),
-                };
-                let height_p = match height.parse::<usize>() {
+                    Err(_) => return Err(Error::ImageSizeParse),
+                },
+                height: match height.parse::<usize>() {
                     Ok(h) => h,
-                    Err(_) => return Err(Error::ImageSizeParseError),
-                };
-                return Ok(ImageSize {
-                    width: width_p,
-                    height: height_p,
-                });
-            }
-            _ => Err(Error::ImageSizeParseError),
+                    Err(_) => return Err(Error::ImageSizeParse),
+                },
+            }),
+            _ => Err(Error::ImageSizeParse),
         }
     }
 }

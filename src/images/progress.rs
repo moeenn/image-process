@@ -20,6 +20,6 @@ impl Progress {
 
     fn display(&self) {
         print!("\rCompleted: {:03} / {:03}", self.completed, self.total);
-        if let Err(_) = io::stdout().flush() {}
+        if io::stdout().flush().is_err() {}
     }
 }
